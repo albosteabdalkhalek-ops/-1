@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جرد المعمل</title>
+<style>
+:root{--bg:#07111f;--card:#101d2d;--card2:#14253a;--text:#f7f9fc;--muted:#9baabd;--accent:#ff8a4c;--accent2:#ffc857;--line:#263a51;--danger:#ff5d65}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#19304b 0,#07111f 42%,#050b13 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:22px 16px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#101820;font-size:25px;font-weight:900;box-shadow:0 8px 25px #ff8a4c33}.brand h1{margin:0;font-size:22px}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.clock{background:#0d1a29;border:1px solid var(--line);padding:10px 13px;border-radius:13px;color:#dce5ee;font-size:12px}
+.hero{background:linear-gradient(135deg,#13263b,#0c1726);border:1px solid var(--line);border-radius:24px;padding:23px;margin-bottom:16px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ff8a4c18;left:-60px;top:-80px}.hero h2{margin:0 0 7px;font-size:27px}.hero p{margin:0;color:var(--muted);line-height:1.8}
+.tabs{display:flex;gap:8px;margin:15px 0;overflow:auto}.tab{white-space:nowrap;border:1px solid var(--line);background:#0d1928;color:#aeb9c8;padding:11px 17px;border-radius:12px}.tab.active{background:var(--accent);border-color:var(--accent);color:#111;font-weight:900}
+.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px}.stat small{color:var(--muted);display:block;margin-bottom:8px}.stat strong{font-size:20px}
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.stage-head{padding:17px;display:flex;justify-content:space-between;align-items:center}.stage-head h3{margin:0;font-size:17px}.price{color:var(--accent2);font-size:12px}.stage-body{display:none;padding:0 15px 16px;border-top:1px solid var(--line)}.stage.open .stage-body{display:block}.modes{display:flex;gap:7px;flex-wrap:wrap;padding:14px 0}.mode{border:1px solid var(--line);background:#0b1725;color:#b9c4d0;border-radius:10px;padding:8px 10px;font-size:12px}.mode.active{background:#e8eef5;color:#09111b;border-color:#e8eef5;font-weight:900}.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field label{display:block;color:#aeb9c8;font-size:11px;margin-bottom:5px}.field input{width:100%;background:#0a1522;color:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.field input:focus{border-color:var(--accent)}.calc{margin-top:12px;background:linear-gradient(90deg,#1b3047,#122338);padding:13px;border-radius:12px;display:flex;justify-content:space-between}.calc b{color:var(--accent2)}.save{width:100%;margin-top:10px;background:var(--accent);border:0;padding:12px;border-radius:11px;font-weight:900;color:#101820}.records{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.record{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:8px}.record:last-child{border-bottom:0}.record .main{line-height:1.7}.record small{color:var(--muted)}.record .money{color:var(--accent2);font-weight:900}.del{border:0;background:#ff5d6514;color:#ff8b91;border-radius:9px;padding:6px 9px;height:max-content}.week{border:1px solid var(--line);background:var(--card);border-radius:17px;margin-bottom:10px;overflow:hidden}.week summary{padding:16px;cursor:pointer;list-style:none}.week summary::-webkit-details-marker{display:none}.week-content{padding:0 16px 14px}.week-total{color:var(--accent2);font-weight:900}.empty{text-align:center;color:var(--muted);padding:35px 10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.secondary{border:1px solid var(--line);background:var(--card);color:#dce5ee;padding:10px 13px;border-radius:11px}.danger{border:1px solid #5b252a;background:#2a1216;color:#ff9ba0;padding:10px 13px;border-radius:11px}
+@media(max-width:700px){.stages{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.top{align-items:flex-start}.clock{display:none}.hero h2{font-size:23px}.fields{grid-template-columns:1fr}}
+
+.people-input{grid-column:1/-1}
+.people-input input{font-size:14px}
+.people-hint{font-size:11px;color:var(--muted);margin-top:5px}
+.person-count{color:var(--accent2);font-weight:900}
+.people-panel{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.people-panel h3{margin:0 0 12px}
+.person-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.person-card{background:linear-gradient(135deg,#13263b,#0d1928);border:1px solid var(--line);border-radius:15px;padding:13px}
+.person-card .pn{font-weight:900;font-size:15px;margin-bottom:8px}
+.person-card .pc{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-top:4px}
+.person-card .pv{color:var(--accent2);font-weight:900}
+.backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.subtypes{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 12px}.subtype{border:1px solid var(--line);background:#0b1725;color:#b9c4d0;border-radius:10px;padding:8px 12px;font-size:12px}.subtype.active{background:var(--accent2);color:#09111b;border-color:var(--accent2);font-weight:900}.subtype-label{width:100%;color:var(--muted);font-size:11px}
+.week-section{background:#0c1827;border:1px solid var(--line);border-radius:14px;padding:13px;margin:10px 0}.week-section h4{margin:0 0 10px;font-size:15px}.week-section .ws-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1c2d41;color:#cbd5e1;font-size:12px}.week-section .ws-row:last-child{border-bottom:0}.week-section .ws-money{color:var(--accent2);font-weight:900}.weekly-people{margin-top:12px}.weekly-person{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.weekly-person:last-child{border-bottom:0}.daily-breakdown{margin-top:10px}.daily-breakdown .db-row{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;padding:4px 0}.daily-breakdown .db-row b{color:var(--accent2)}
+@media(max-width:700px){.person-grid{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#07111f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style id="weekly-a4-style">
+@media print{body.print-weekly-a4>*{visibility:hidden!important}body.print-weekly-a4 #weeklyReportA4,body.print-weekly-a4 #weeklyReportA4 *{visibility:visible!important}body.print-weekly-a4 #weeklyReportA4{display:block!important;position:absolute;left:0;top:0;width:210mm;min-height:297mm;margin:0;padding:10mm;box-sizing:border-box;background:#fff;color:#111;font-family:Arial,sans-serif;direction:rtl}}
+#weeklyReportA4{display:none;background:#fff;color:#111;direction:rtl;font-family:Arial,sans-serif;width:210mm;min-height:297mm;padding:10mm;margin:12px auto;box-sizing:border-box;border:1px solid #ddd;border-radius:12px}#weeklyReportA4 .a4-head{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:10px}#weeklyReportA4 h2{margin:0 0 4px;font-size:22px}#weeklyReportA4 .muted{font-size:12px;color:#555}#weeklyReportA4 table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11px}#weeklyReportA4 th,#weeklyReportA4 td{border:1px solid #888;padding:5px;text-align:right}#weeklyReportA4 th{background:#eee}#weeklyReportA4 .total{font-weight:700;font-size:14px;border:2px solid #111;padding:8px;margin-top:10px}#weeklyReportA4 .section-title{font-size:15px;font-weight:700;margin-top:12px;border-bottom:1px solid #555;padding-bottom:3px}#weeklyReportA4 .a4-actions{display:flex;gap:8px;margin-bottom:10px}@media screen{#weeklyReportA4{max-width:900px}}</style></head><body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="logo">ج</div><div><h1>جرد المعمل</h1><p>الجرد اليومي وحساب أرباح الأشخاص</p></div></div>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <section class="hero">
+    <h2>جرد المعمل</h2>
+    <p>سجّل عمليات العمل، الكميات، وأسماء الأشخاص، وشاهد نصيب كل شخص يوميًا وأسبوعيًا.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-view="todayView">سجل اليوم</button>
+    <button class="tab" data-view="weeksView">السجل الأسبوعي</button>
+    <button class="tab" data-view="peopleView">أرباح الأشخاص</button>
+    <button class="tab" data-view="backupView">نسخ احتياطي</button>
+  </div>
+
+  <section id="todayView" class="view active">
+    <div class="stats">
+      <div class="stat"><small>عمليات اليوم</small><strong id="s-ops">0</strong></div>
+      <div class="stat"><small>الأشخاص اليوم</small><strong id="s-people">0</strong></div>
+      <div class="stat"><small>إجمالي اليوم</small><strong id="s-money">0 ل.س</strong></div>
+    </div>
+
+    <div class="stages">
+      <div class="stage" onclick="toggleStage(this)"><div class="stage-head"><h3>جبالة</h3><span class="price">إضافة عملية</span></div><div class="stage-body" onclick="event.stopPropagation()"><div class="modes" data-stage="bags"><button class="mode active" data-mode="افتراضي">افتراضي</button></div><div class="fields"><div class="field"><label>التاريخ</label><input id="d-bags" type="date"></div><div class="field"><label>الكمية (كيس)</label><input id="q-bags" type="number" min="0" inputmode="decimal"></div><div class="field people-input"><label>أسماء الأشخاص</label><input id="p-bags" type="text" placeholder="مثال: أحمد، محمد"><div class="people-hint">عدد الأشخاص: <span class="person-count" id="pc-bags">0</span></div></div></div><div class="calc"><span>المبلغ</span><b id="m-bags">0 ل.س</b></div><button class="save" onclick="saveRec('bags')">حفظ العملية</button></div></div>
+
+      <div class="stage" onclick="toggleStage(this)"><div class="stage-head"><h3>بلوك</h3><span class="price">إضافة عملية</span></div><div class="stage-body" onclick="event.stopPropagation()"><div class="modes" data-stage="blocks"><button class="mode active" data-mode="تحميل">تحميل</button><button class="mode" data-mode="تنزيل">تنزيل</button><button class="mode" data-mode="الاثنان معًا">الاثنان معًا</button></div><div class="subtypes" data-subtype-stage="blocks"><span class="subtype-label">نوع البلوك</span><button class="subtype active" data-subtype="20">20</button><button class="subtype" data-subtype="15">15</button><button class="subtype" data-subtype="12">12</button><button class="subtype" data-subtype="10">10</button><button class="subtype" data-subtype="هوردي">هوردي</button></div><div class="fields"><div class="field"><label>التاريخ</label><input id="d-blocks" type="date"></div><div class="field"><label>الكمية (بلوكة)</label><input id="q-blocks" type="number" min="0" inputmode="decimal"></div><div class="field people-input"><label>أسماء الأشخاص</label><input id="p-blocks" type="text" placeholder="مثال: أحمد، محمد"><div class="people-hint">عدد الأشخاص: <span class="person-count" id="pc-blocks">0</span></div></div></div><div class="calc"><span>المبلغ</span><b id="m-blocks">0 ل.س</b></div><button class="save" onclick="saveRec('blocks')">حفظ العملية</button></div></div>
+
+      <div class="stage" onclick="toggleStage(this)"><div class="stage-head"><h3>رمل</h3><span class="price">إضافة عملية</span></div><div class="stage-body" onclick="event.stopPropagation()"><div class="modes" data-stage="sand"><button class="mode active" data-mode="تحميل">تحميل</button><button class="mode" data-mode="تنزيل">تنزيل</button><button class="mode" data-mode="الاثنان معًا">الاثنان معًا</button><button class="mode" data-mode="تحميل على السطح">تحميل على السطح</button></div><div class="subtypes" data-subtype-stage="sand"><span class="subtype-label">نوع الرمل</span><button class="subtype active" data-subtype="طينة">طينة</button><button class="subtype" data-subtype="عدسية">عدسية</button><button class="subtype" data-subtype="صبة">صبة</button><button class="subtype" data-subtype="بحص">بحص</button></div><div class="fields"><div class="field"><label>التاريخ</label><input id="d-sand" type="date"></div><div class="field"><label>الكمية (م³)</label><input id="q-sand" type="number" min="0" inputmode="decimal"></div><div class="field people-input"><label>أسماء الأشخاص</label><input id="p-sand" type="text" placeholder="مثال: أحمد، محمد"><div class="people-hint">عدد الأشخاص: <span class="person-count" id="pc-sand">0</span></div></div></div><div class="calc"><span>المبلغ</span><b id="m-sand">0 ل.س</b></div><button class="save" onclick="saveRec('sand')">حفظ العملية</button></div></div>
+
+      <div class="stage" onclick="toggleStage(this)"><div class="stage-head"><h3>اسمنت</h3><span class="price">إضافة عملية</span></div><div class="stage-body" onclick="event.stopPropagation()"><div class="modes" data-stage="cement"><button class="mode active" data-mode="تحميل">تحميل</button><button class="mode" data-mode="تنزيل">تنزيل</button><button class="mode" data-mode="الاثنان معًا">الاثنان معًا</button><button class="mode" data-mode="تحميل على السطح">تحميل على السطح</button></div><div class="fields"><div class="field"><label>التاريخ</label><input id="d-cement" type="date"></div><div class="field"><label>الكمية</label><input id="q-cement" type="number" min="0" inputmode="decimal"></div><div class="field people-input"><label>أسماء الأشخاص</label><input id="p-cement" type="text" placeholder="مثال: أحمد، محمد"><div class="people-hint">عدد الأشخاص: <span class="person-count" id="pc-cement">0</span></div></div></div><div class="calc"><span>المبلغ</span><b id="m-cement">0 ل.س</b></div><button class="save" onclick="saveRec('cement')">حفظ العملية</button></div></div>
+    </div>
+
+    <div class="records" style="margin-top:16px"><h3 style="margin-top:0">عمليات اليوم</h3><div id="todayList"></div></div>
+  </section>
+
+  <section id="weeksView" class="view"><div class="actions"><button class="secondary" onclick="printWeek()">طباعة جرد هذا الأسبوع</button><button class="danger" onclick="clearAll()">حذف جميع السجلات</button></div><div id="weeksList"></div></section>
+  <section id="peopleView" class="view"><div class="people-panel"><h3>أرباح الأشخاص</h3><p style="color:var(--muted);margin-top:0">يتم تقسيم مبلغ كل عملية بالتساوي بين الأشخاص المسجلين فيها.</p><div id="peopleList"></div></div></section>
+  <section id="backupView" class="view"><div class="people-panel"><h3>النسخ الاحتياطي واستعادة السجلات</h3><p style="color:var(--muted)">احفظ نسخة من السجلات على هاتفك، ويمكنك استعادتها لاحقًا.</p><div class="backup-row"><button class="save" style="width:auto" onclick="backupData()">تنزيل نسخة احتياطية</button><label class="secondary" style="cursor:pointer">استعادة نسخة احتياطية<input id="restoreFile" type="file" accept="application/json,.json" hidden></label></div></div></section>
+</div>
+<script>
+
+const KEY='lab_inventory_independent_v2';
+const names={bags:'جبالة',blocks:'بلوك',sand:'رمل',cement:'اسمنت'};
+const units={bags:'كيس',blocks:'بلوكة',sand:'م³',cement:'وحدة'};
+const rates={bags:{'افتراضي':8000},blocks:{تحميل:200,تنزيل:200,'الاثنان معًا':200},sand:{تحميل:10000,تنزيل:7500,'الاثنان معًا':15000,'تحميل على السطح':75000},cement:{تحميل:500,تنزيل:500,'الاثنان معًا':1000,'تحميل على السطح':2000}};
+let recs=JSON.parse(localStorage.getItem(KEY)||'[]');
+
+const $=id=>document.getElementById(id);
+function iso(){let d=new Date();d=new Date(d-d.getTimezoneOffset()*60000);return d.toISOString().slice(0,10)}
+function money(n){return new Intl.NumberFormat('ar-SY').format(Math.round(n||0))+' ل.س'}
+function num(n){return new Intl.NumberFormat('ar-SY').format(n||0)}
+function escapeHtml(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+function dateTxt(s){return new Date(s+'T00:00:00').toLocaleDateString('ar-SY',{year:'numeric',month:'long',day:'numeric'})}
+function weekKey(s){let d=new Date(s+'T00:00:00'),day=d.getDay()||7;d.setDate(d.getDate()+4-day);let y=d.getFullYear(),start=new Date(y,0,1);return y+'-W'+String(Math.ceil((((d-start)/86400000)+1)/7)).padStart(2,'0')}
+function mode(stage){let a=document.querySelector('.modes[data-stage="'+stage+'"] .mode.active');return stage==='bags'?'افتراضي':a.dataset.mode}
+function subtype(stage){let box=document.querySelector('.subtypes[data-subtype-stage="'+stage+'"]');let a=box&&box.querySelector('.subtype.active');return a?a.dataset.subtype:''}
+function toggleStage(x){x.classList.toggle('open')}
+
+function parsePeople(v){
+  return [...new Set(String(v||'').split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean))];
+}
+function peopleOf(r){
+  if(Array.isArray(r.peopleNames) && r.peopleNames.length) return r.peopleNames;
+  // Backward compatibility with old numeric records.
+  const n=Number(r.people||0);
+  return n>0 ? Array.from({length:n},(_,i)=>'شخص '+(i+1)) : [];
+}
+function saveStore(){localStorage.setItem(KEY,JSON.stringify(recs))}
+function migrateRecords(){
+  let changed=false;
+  recs=recs.map(r=>{
+    if(!Array.isArray(r.peopleNames)){
+      const p=peopleOf(r);
+      r.peopleNames=p;
+      changed=true;
+    }
+    r.peopleCount=peopleOf(r).length;
+    return r;
+  });
+  if(changed) saveStore();
+}
+migrateRecords();
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');$(b.dataset.view).classList.add('active');render()
+});
+document.querySelectorAll('.mode').forEach(b=>b.onclick=e=>{
+  e.stopPropagation();let box=b.parentElement;box.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()
+});
+document.querySelectorAll('.subtype').forEach(b=>b.onclick=e=>{
+  e.stopPropagation();let box=b.parentElement;box.querySelectorAll('.subtype').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()
+});
+
+['bags','blocks','sand','cement'].forEach(s=>{
+  let d=$('d-'+s); d.value=iso();
+  $('q-'+s).oninput=render;
+  $('p-'+s).oninput=()=>{updatePersonCount(s);render()};
+});
+function updatePersonCount(stage){
+  const c=parsePeople($('p-'+stage).value).length;
+  $('pc-'+stage).textContent=num(c);
+}
+function saveRec(stage){
+  let date=$('d-'+stage).value,q=Number($('q-'+stage).value),peopleNames=parsePeople($('p-'+stage).value),m=mode(stage),rate=rates[stage][m],sub=subtype(stage);
+  if(!date||q<=0){alert('أدخل التاريخ والكمية بشكل صحيح.');return}
+  if(!peopleNames.length){alert('اكتب أسماء الأشخاص أولاً.');return}
+  recs.push({id:Date.now()+Math.random(),date,stage,mode:m,subtype:sub,qty:q,peopleNames,peopleCount:peopleNames.length,money:q*rate});
+  saveStore(); $('q-'+stage).value=''; $('p-'+stage).value=''; updatePersonCount(stage); render(); alert('تم حفظ العملية ✓')
+}
+function del(id){recs=recs.filter(x=>String(x.id)!==String(id));saveStore();render()}
+function clearAll(){if(recs.length&&confirm('حذف جميع السجلات؟')){recs=[];saveStore();render()}}
+
+function aggregatePeople(rows){
+  const map={};
+  rows.forEach(r=>{
+    const ps=peopleOf(r); if(!ps.length)return;
+    const share=(Number(r.money)||0)/ps.length;
+    ps.forEach(p=>{
+      if(!map[p]) map[p]={name:p,total:0,days:{}};
+      map[p].total+=share;
+      map[p].days[r.date]=(map[p].days[r.date]||0)+share;
+    });
+  });
+  return map;
+}
+function personCards(map,weekRows){
+  const entries=Object.values(map).sort((a,b)=>b.total-a.total);
+  if(!entries.length)return '<div class="empty">لا توجد أسماء مسجلة في هذه الفترة.</div>';
+  const today=iso();
+  return '<div class="person-grid">'+entries.map(p=>{
+    const days=Object.entries(p.days).sort((a,b)=>b[0].localeCompare(a[0]));
+    const todayMoney=p.days[today]||0;
+    const daily=days.map(([d,m])=>'<div class="db-row"><span>'+dateTxt(d)+'</span><b>'+money(m)+'</b></div>').join('');
+    return '<div class="person-card"><div class="pn">👤 '+escapeHtml(p.name)+'</div><div class="pc"><span>اليوم</span><span class="pv">'+money(todayMoney)+'</span></div><div class="pc"><span>مجموع هذا الأسبوع</span><span class="pv">'+money(p.total)+'</span></div><div class="daily-breakdown">'+daily+'</div></div>';
+  }).join('')+'</div>';
+}
+function weeklyDepartmentSummary(rows){
+  return Object.keys(names).map(stage=>{
+    const sr=rows.filter(r=>r.stage===stage);
+    if(!sr.length)return '';
+    const qty=sr.reduce((a,r)=>a+(Number(r.qty)||0),0);
+    const total=sr.reduce((a,r)=>a+(Number(r.money)||0),0);
+    let html='<div class="week-section"><h4>'+names[stage]+'</h4><div class="ws-row"><span>إجمالي الكمية</span><b>'+num(qty)+' '+units[stage]+'</b></div><div class="ws-row"><span>إجمالي مصاري القسم</span><span class="ws-money">'+money(total)+'</span></div><div class="ws-row"><span>عدد العمليات</span><b>'+num(sr.length)+'</b></div>';
+    if(stage==='blocks' || stage==='sand'){
+      const types={}; sr.forEach(r=>{const t=r.subtype||'غير محدد'; if(!types[t])types[t]={qty:0,money:0,count:0}; types[t].qty+=Number(r.qty)||0; types[t].money+=Number(r.money)||0; types[t].count++;});
+      html+='<div style="margin-top:10px">'+Object.entries(types).map(([t,v])=>'<div class="ws-row"><span>نوع '+escapeHtml(t)+'</span><span><b>'+num(v.qty)+' '+units[stage]+'</b> • <span class="ws-money">'+money(v.money)+'</span></span></div>').join('')+'</div>';
+    }
+    return html+'</div>';
+  }).join('');
+}
+function weeklyPeopleSummary(rows){
+  const map=aggregatePeople(rows),entries=Object.values(map).sort((a,b)=>b.total-a.total);
+  if(!entries.length)return '<div class="empty">لا توجد أسماء مسجلة في هذا الأسبوع.</div>';
+  return '<div class="people-panel weekly-people"><h3>نصيب كل شخص من مصاري الأسبوع</h3>'+entries.map(p=>'<div class="weekly-person"><span>👤 '+escapeHtml(p.name)+'</span><span class="pv">'+money(p.total)+'</span></div>').join('')+'</div>';
+}
+function weeklyBlock(w,rows){
+  const total=rows.reduce((a,r)=>a+(Number(r.money)||0),0);
+  return '<details class="week"><summary><b>الأسبوع '+w+'</b> <span class="week-total">'+money(total)+'</span></summary><div class="week-content"><div class="stat" style="margin-bottom:10px"><small>إجمالي مصاري الأسبوع</small><strong>'+money(total)+'</strong></div><h3 style="margin:14px 0 8px">الجرد حسب الأقسام</h3>'+weeklyDepartmentSummary(rows)+weeklyPeopleSummary(rows)+'<h3 style="margin:18px 0 8px">تفاصيل العمليات اليومية</h3>'+rows.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(card).join('')+'</div></details>';
+}
+function render(){
+  ['bags','blocks','sand','cement'].forEach(s=>{
+    $('m-'+s).textContent=money(Number($('q-'+s).value||0)*rates[s][mode(s)]);
+    updatePersonCount(s);
+  });
+  let t=iso(),today=recs.filter(r=>r.date===t);
+  const uniqueToday=new Set(today.flatMap(peopleOf));
+  $('s-ops').textContent=num(today.length);
+  $('s-people').textContent=num(uniqueToday.size);
+  $('s-money').textContent=money(today.reduce((a,r)=>a+(Number(r.money)||0),0));
+  $('todayList').innerHTML=today.length?today.map(card).join(''):'<div class="empty">لا توجد عمليات مسجلة اليوم.</div>';
+
+  let groups={};
+  recs.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>(groups[weekKey(r.date)]??=[]).push(r));
+  $('weeksList').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([w,rows])=>weeklyBlock(w,rows)).join(''):'<div class="empty">لم يتم تسجيل أي أسبوع بعد.</div>';
+
+  const weekRows=recs.filter(r=>weekKey(r.date)===weekKey(t));
+  const map=aggregatePeople(weekRows);
+  $('peopleList').innerHTML=personCards(map,weekRows);
+}
+function card(r){
+  const ps=peopleOf(r), share=ps.length?(Number(r.money)||0)/ps.length:0;
+  const peopleText=ps.length?ps.map(p=>escapeHtml(p)+' ('+money(share)+')').join('، '):'غير محدد';
+  return '<div class="record"><div class="main"><b>'+names[r.stage]+' — '+r.mode+(r.subtype?' — '+r.subtype:'')+'</b><br><small>'+dateTxt(r.date)+' • '+num(r.qty)+' '+units[r.stage]+' • '+peopleText+'</small></div><div><div class="money">'+money(r.money)+'</div><button class="del" onclick="del('+r.id+')">حذف</button></div></div>';
+}
+
+function backupData(){
+  const payload={app:'جرد المعمل',version:3,exportedAt:new Date().toISOString(),records:recs};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='نسخة_احتياطية_جرد_المعمل_'+iso()+'.json';a.click();URL.revokeObjectURL(url);
+}
+function restoreData(e){
+  const file=e.target.files&&e.target.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result),rows=Array.isArray(data)?data:data.records;
+      if(!Array.isArray(rows))throw new Error('bad');
+      if(confirm('سيتم استبدال السجلات الحالية بالنسخة الاحتياطية. هل تريد المتابعة؟')){
+        recs=rows.map(r=>({...r,peopleNames:peopleOf(r),peopleCount:peopleOf(r).length}));
+        saveStore();render();alert('تمت استعادة السجلات ✓');
+      }
+    }catch(err){alert('ملف النسخة الاحتياطية غير صالح.')}
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+function printWeek(){
+  let w=weekKey(iso()),rows=recs.filter(r=>weekKey(r.date)===w),total=rows.reduce((a,r)=>a+(Number(r.money)||0),0),win=open();
+  if(!win)return;
+  const people=aggregatePeople(rows);
+  const dept=Object.keys(names).map(stage=>{
+    const sr=rows.filter(r=>r.stage===stage); if(!sr.length)return '';
+    const qty=sr.reduce((a,r)=>a+(Number(r.qty)||0),0),m=sr.reduce((a,r)=>a+(Number(r.money)||0),0);
+    return '<tr><td>'+names[stage]+'</td><td>'+num(qty)+' '+units[stage]+'</td><td>'+sr.length+'</td><td>'+money(m)+'</td></tr>';
+  }).join('');
+  win.document.write('<html dir="rtl"><meta charset="utf-8"><title>جرد '+w+'</title><body style="font-family:Arial;padding:30px"><h2>جرد المعمل — '+w+'</h2><h3>الجرد حسب الأقسام</h3><table border="1" cellpadding="8" cellspacing="0" width="100%"><tr><th>القسم</th><th>إجمالي الكمية</th><th>عدد العمليات</th><th>مصاري القسم</th></tr>'+dept+'</table><h3>إجمالي مصاري الأسبوع: '+money(total)+'</h3><h3>نصيب كل شخص من مصاري الأسبوع</h3><table border="1" cellpadding="8" cellspacing="0" width="100%"><tr><th>الشخص</th><th>النصيب الأسبوعي</th></tr>'+Object.values(people).sort((a,b)=>b.total-a.total).map(p=>'<tr><td>'+escapeHtml(p.name)+'</td><td>'+money(p.total)+'</td></tr>').join('')+'</table><h3>تفاصيل الأيام</h3><table border="1" cellpadding="8" cellspacing="0" width="100%"><tr><th>التاريخ</th><th>القسم</th><th>النوع</th><th>الكمية</th><th>المصاري</th><th>الأشخاص</th></tr>'+rows.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(r=>'<tr><td>'+dateTxt(r.date)+'</td><td>'+names[r.stage]+'</td><td>'+escapeHtml(r.subtype||'')+'</td><td>'+num(r.qty)+' '+units[r.stage]+'</td><td>'+money(r.money)+'</td><td>'+peopleOf(r).map(escapeHtml).join('، ')+'</td></tr>').join('')+'</table><script id="weekly-a4-report-script">
+(function(){
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}function money(n){return (Number(n)||0).toLocaleString('ar-SY')+' ل.س'}function num(n){return (Number(n)||0).toLocaleString('ar-SY',{maximumFractionDigits:3})}function key(d){return d.toISOString().slice(0,10)}function sat(k){var d=new Date(k+'T12:00:00'),day=d.getDay();d.setDate(d.getDate()-((day+1)%7));return key(d)}function add(k,n){var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d)}function recs(){for(var i=0;i<['records','operations','dailyRecords','jardRecords','workRecords'].length;i++){try{var v=JSON.parse(localStorage.getItem(['records','operations','dailyRecords','jardRecords','workRecords'][i])||'null');if(Array.isArray(v))return v}catch(e){}}return []}function rd(r){return r.date||r.day||((r.createdAt||'').slice(0,10))||((r.timestamp||'').slice(0,10))||''}function people(r){var p=r.people||r.persons||r.workers||r.names||[];if(Array.isArray(p))return p.map(function(x){return typeof x==='string'?x:(x.name||'')}).filter(Boolean);return String(p||'').split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean)}function amt(r){return Number(r.money!=null?r.money:(r.amount!=null?r.amount:(r.total!=null?r.total:(r.price||0))))||0}function qty(r){return Number(r.quantity!=null?r.quantity:(r.qty!=null?r.qty:(r.number!=null?r.number:(r.count||0))))||0}function sec(r){return String(r.section||r.stage||r.category||r.type||'غير محدد')}function sub(r){return String(r.subtype||r.subType||r.blockType||r.sandType||r.materialType||r.kind||'')}function build(start){var end=add(start,6),rows=recs().filter(function(r){var d=rd(r);return d>=start&&d<=end}).sort(function(a,b){return rd(a).localeCompare(rd(b))}),total=0,bs={},bp={},bd={};rows.forEach(function(r){var d=rd(r),m=amt(r),q=qty(r),ps=people(r),k=sub(r)?sec(r)+' — '+sub(r):sec(r);total+=m;bd[d]=(bd[d]||0)+m;if(!bs[k])bs[k]={q:0,m:0,c:0};bs[k].q+=q;bs[k].m+=m;bs[k].c++;if(ps.length)ps.forEach(function(p){bp[p]=(bp[p]||0)+m/ps.length})});var dn=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];var daily='<table><tr><th>اليوم</th><th>المصاري</th></tr>';for(var i=0;i<7;i++){var d=add(start,i);daily+='<tr><td>'+dn[i]+' — '+d+'</td><td>'+money(bd[d]||0)+'</td></tr>'}daily+='</table>';var secT='<table><tr><th>القسم / النوع</th><th>الكمية</th><th>عدد العمليات</th><th>المصاري</th></tr>';Object.keys(bs).forEach(function(k){var v=bs[k];secT+='<tr><td>'+esc(k)+'</td><td>'+num(v.q)+'</td><td>'+v.c+'</td><td>'+money(v.m)+'</td></tr>'});secT+='</table>';var ppl='<table><tr><th>الشخص</th><th>نصيبه من الأسبوع</th></tr>';Object.keys(bp).forEach(function(p){ppl+='<tr><td>'+esc(p)+'</td><td>'+money(bp[p])+'</td></tr>'});ppl+='</table>';var ops='<table><tr><th>التاريخ</th><th>القسم</th><th>النوع</th><th>الكمية</th><th>الأشخاص</th><th>المصاري</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(rd(r))+'</td><td>'+esc(sec(r))+'</td><td>'+esc(sub(r)||'—')+'</td><td>'+num(qty(r))+'</td><td>'+esc(people(r).join('، ')||'—')+'</td><td>'+money(amt(r))+'</td></tr>'}).join('')+'</table>';return '<div class="a4-head"><div><h2>جرد المعمل الأسبوعي</h2><div class="muted">من السبت '+start+' إلى الجمعة '+end+'</div></div><div class="muted">عدد العمليات: '+rows.length+'</div></div><div class="section-title">ملخص الأيام</div>'+daily+'<div class="section-title">جرد الأقسام والأنواع</div>'+secT+'<div class="total">إجمالي مصاري الأسبوع: '+money(total)+'</div><div class="section-title">نصيب كل شخص من الأسبوع</div>'+ppl+'<div class="section-title">كل العمليات بالتفصيل</div>'+ops}
+window.showWeeklyA4=function(start){var b=document.getElementById('weeklyReportA4');if(!b)return;b.innerHTML='<div class="a4-actions"><button onclick="window.printWeeklyA4()">🖨️ طباعة A4</button><button onclick="this.parentElement.parentElement.style.display='none'">إغلاق</button></div>'+build(start);b.style.display='block';b.scrollIntoView({behavior:'smooth'})};window.printWeeklyA4=function(){document.body.classList.add('print-weekly-a4');setTimeout(function(){window.print()},50)};window.addEventListener('afterprint',function(){document.body.classList.remove('print-weekly-a4')});document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.id='weeklyReportA4';document.body.appendChild(b)})})();
+<\/script></body></html>');
+  win.document.close();win.print();
+}
+function clock(){let d=new Date();$('clock').textContent=d.toLocaleDateString('ar-SY')+' • '+d.toLocaleTimeString('ar-SY',{hour:'2-digit',minute:'2-digit'});}
+clock();setInterval(clock,1000);render();
+
+document.getElementById('restoreFile').addEventListener('change', restoreData);
+
+if ('serviceWorker' in navigator) { window.addEventListener('load', ()=>navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script>
+</body></html>
